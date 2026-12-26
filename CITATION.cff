@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification code, please cite it as below."
+title: "Finite-Time Obstruction for the Relativistic Gaussian Collapse Master Equation (PC-6388)"
+authors:
+  - family-names: Chen
+    given-names: Bo
+    affiliation: "University of Hong Kong"
+date-released: "2026-12-26"
+license: CC-BY-4.0

@@ -1,0 +1,9 @@
+empty-mode short-time coefficient after subtraction  -0.430218146999
+target for radial integrands with common factors removed 0.207998492089
+  radius   pair integral   energy integral / (2 radius)
+      16  0.204743212800   0.208018822888
+      64  0.207272042186   0.207999806283
+     256  0.207818287006   0.207998491266
+    1024  0.207953641993   0.207998494801
+    4096  0.207987303739   0.207998492083
+coherent means for timelike and spacelike modes passed

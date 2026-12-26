@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Finite-Time Obstruction for the Relativistic Gaussian Collapse Master Equation (PC-6388)}
+\author{Bo Chen\\ \small University of Hong Kong}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve PC-6388 by proving an obstruction: no quantum field environment, with any initial state or local coupling, can reproduce the finite-time second-order interaction-picture density-matrix equation of Gundhi, Di\'osi, and Carlesso (\texttt{arXiv:2507.06954}) for a free real massive scalar field coupled via $Q(x) = \alpha\phi(x)^2/2$ to a Lorentz-invariant Gaussian noise covariance $G(z) = \int \frac{d^4k}{(2\pi)^4} e^{-ik\cdot z}\exp(-(k^2)^2/\beta^4)$. We establish three complementary obstructions: (1) for the vacuum initial state, bounded two-particle transition probabilities grow linearly with the momentum cutoff as $d_L = A_f L + o(L)$ ($A_f > 0$), persisting under smooth compact spacetime switching and general nonzero Lorentz-invariant tempered spectra away from $k = 0$; (2) for the homogeneous window $1_{[0,T]}$, spatial translates of a single fixed-momentum-band two-particle packet satisfy $\sum_{j=1}^N |\Psi_{jR}\rangle\langle\Psi_{jR}| \le 2(I - \Omega)$, yielding $N d_\Psi \le 2 d_{\mathrm{exit}}$ without any ultraviolet limit; and (3) incorporating the output normal-ordering subtraction rule violates positivity of an initially empty mode number $N_f$ on a finite-bandwidth pure state ($-0.430218146999\, K_0 T^2 + o(T^2)$) and leaves the fixed-$T$ single-particle energy increment diverging as $\Delta_L = A_f L^2 + o(L^2)$.
+\end{abstract}
+
+\section{Target Equation and Main Theorem}
+
+Consider a free real scalar field $\phi$ of mass $m > 0$ in $(3+1)$ Minkowski dimensions ($+---$), with $Q(x) = \alpha\phi(x)^2/2$ ($\alpha \ne 0$) and $\lambda = \sqrt{\gamma}$. The second-order term of the finite-time interaction-picture density equation of \cite{GDC26} is
+\begin{equation}\label{eq:target}
+D_s(\rho) = -\int_{x^0 > y^0} d^4x\,d^4y\, s(x^0)s(y^0) G(x-y)\,[Q(x), [Q(y), \rho]],
+\end{equation}
+with $s = 1_{[0,T]}$ ($T > 0$) and $G(z) = \int e^{-ik\cdot z}\, d\mu(k)$, $d\mu(k) = \frac{d^4k}{(2\pi)^4} F(k^2)$, $F(v) = \exp(-v^2/\beta^4)$ ($\beta > 0$). Vacuum Wick ordering of $Q$ at a single vertex leaves \eqref{eq:target} unchanged.
+
+\begin{theorem}\label{thm:main}
+No family of positive normalized reduced density matrices $\rho_\lambda$ (from any quantum environment, initial state, or local coupling) can match \eqref{eq:target} through order $\lambda^2$ at any fixed $T > 0$:
+\begin{enumerate}
+\item No finite second-order vacuum-exit probability $d_{\mathrm{exit}}$ is consistent with the bounded two-particle transition probabilities of \eqref{eq:target}. This holds both via an ultraviolet linear divergence $d_L = A_f L + o(L)$ (persisting under smooth compact spacetime switching and general nonzero Lorentz-invariant tempered measures away from $k = 0$) and via a fixed-momentum-band spatial-translation obstruction $N d_\Psi \le 2 d_{\mathrm{exit}}$ for every nonzero even stationary spectral measure.
+\item Incorporating the output normal-ordering rule of \cite{GDC26} on quadratic observables makes the positive empty mode number $N_f = a^\dagger(f)a(f)$ have strictly negative leading expectation on an explicit finite-bandwidth pure state.
+\item Applying output vacuum subtraction to the free Hamiltonian at fixed $T > 0$ leaves the single-particle energy increment growing quadratically with the momentum cutoff as $\Delta_L = A_f L^2 + o(L^2)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Bounded-Probability Ultraviolet Obstruction}
+
+Use $[a_p, a_q^\dagger] = \delta^3(p - q)$, $E_p = \sqrt{m^2 + |p|^2}$, and $w_p = [(2\pi)^3 2E_p]^{-1/2}$. Fix a smooth unit packet $f$ of compact momentum support inside $|p| < R$. For $L > R$, let $P_L$ project onto the closed subspace spanned by $a^\dagger(f)a^\dagger(h)|0\rangle$ with $\operatorname{supp} h \subset \{R < |q| < L\}$. Writing $\Omega = |0\rangle\langle 0|$, the two endpoint terms of \eqref{eq:target} vanish under $\operatorname{Tr}(P_L \cdot)$ and symmetry of $G$ combines the cross terms into the full time square, giving
+\begin{equation}\label{eq:dL}
+d_L = c \int \frac{d^3p\,|f(p)|^2}{E_p} \int_{R < |q| < L} \frac{d^3q}{E_q}\, J_+(p,q),
+\qquad
+J_\pm(p,q) = \int_{\mathbb{R}} \frac{d\omega}{2\pi} F(\omega^2 - |q \pm p|^2)\, |\widehat{s}(E_q \pm E_p - \omega)|^2,
+\end{equation}
+where $c = \alpha^2/[4(2\pi)^3]$ and $\widehat{s}(a) = \int s(t) e^{iat}\, dt$. Setting $q = rn$ ($|n|=1$), $K = |rn \pm p|$, and $v = \omega^2 - K^2$ gives $r J_\pm(p, rn) \to b |\widehat{s}(E_p - n\cdot p)|^2$ uniformly on compact $p$-sets, with $b = \frac{1}{4\pi}\int_{\mathbb{R}} F(v)\, dv = \beta^2 / (4\sqrt{\pi})$. Hence
+\[
+d_L = A_f L + o(L),
+\qquad
+A_f = c b \int \frac{d^3p\,|f(p)|^2}{E_p} \int_{S^2} d\Omega_n\, |\widehat{s}(E_p - n\cdot p)|^2 > 0.
+\]
+If positive states $\rho_\lambda$ satisfied $\operatorname{Tr}((I-\Omega)\rho_\lambda) = \lambda^2 d_{\mathrm{exit}} + o(\lambda^2)$ with finite $d_{\mathrm{exit}}$, then $I - \Omega \ge P_L$ gives $d_{\mathrm{exit}} \ge d_L$ for every $L$ (testing finite-rank subprojections first and applying monotone convergence), a contradiction. Any second-order Hamiltonian counterterm $-i[C,\Omega]$ has zero compression to $\Omega^\perp$.
+
+\emph{Compact spacetime switching and general Lorentz-invariant spectra.} Replacing $s(x^0)$ by a nonzero real $g \in C_c^\infty(\mathbb{R}^4)$ gives amplitude $\alpha w_q H(q - k)$ with $H(l) = \int d^4x\, g(x)\overline{u_f(x)} e^{il\cdot x}$ entire and nonzero on the open spacelike region. Restricting $q = rn$ to a small angular patch around a unit vector $n$ with $l^0 = n \cdot \boldsymbol{l}$, $\mathbf{k} = q - \boldsymbol{l}$, and $k^0 = (|\mathbf{k}|^2 + v)^{1/2}$ yields $w_q^2 (dk^0/dv) r^2 dr \asymp dr$, reproducing the linear lower bound in a bounded spacetime region. For any nonzero even Lorentz-invariant tempered positive measure $\mu$ with mass away from $0$, boosting a compact set $D$ with $0 < a \le k^0 + k^3 \le b_0$ by $M \gg 1$ and packing $c_1 M^2$ rotated disjoint copies inside an open angular patch again gives $d_{C'M} \ge c_2 M$.
+
+\section{Fixed-Momentum-Band Translation Obstruction}
+
+For the homogeneous window $s = 1_{[0,T]}$ and any nonzero even stationary positive measure $\mu$ (including a single atom at $k = 0$), pick $k_* \in \operatorname{supp}\mu$ and distinct nonzero $p_*, q_*$ with $p_* + q_* = \mathbf{k}_*$ and $\widehat{s}(E_{p_*} + E_{q_*} - k_*^0) \ne 0$. Choosing narrow disjoint smooth nonnegative bumps $f, h$ around $p_*, q_*$ yields a fixed-band two-particle state $\Psi = a^\dagger(f)a^\dagger(h)|0\rangle$ with strictly positive transition coefficient $d_\Psi = \int |A_\Psi(k)|^2\, d\mu(k) > 0$.
+
+Let $\Psi_a$ denote the spatial translate of $\Psi$ by $a e_1$; then $d_{\Psi_a} = d_\Psi > 0$ for all $a \in \mathbb{R}$. Because $c(a) = \langle \Psi, \Psi_a \rangle$ decays faster than any inverse power, choose $R > 0$ with $\sum_{\ell \ne 0} |c(\ell R)| \le 1$. The Gram matrix of $\{\Psi_{jR}\}_{j=1}^N$ has operator norm at most $2$, so
+\[
+\sum_{j=1}^N |\Psi_{jR}\rangle\langle\Psi_{jR}| \le 2(I - \Omega)
+\]
+for every $N \ge 1$. Pairing with $\rho_\lambda$, dividing by $\lambda^2$, and letting $\lambda \to 0$ at fixed $N$ yields $N d_\Psi \le 2 d_{\mathrm{exit}}$ for all $N$, contradicting $d_{\mathrm{exit}} < \infty$ with no ultraviolet limit.
+
+\section{Output Normal Ordering and Single-Particle Energy Scaling}
+
+Let $f, h$ be real even smooth unit packets supported in disjoint bounded radial momentum bands, and set $|2_h\rangle = 2^{-1/2} a^\dagger(h)^2 |0\rangle$, $\mathcal{V} = \operatorname{span}\{|0\rangle, |2_h\rangle\}$. Because $N_f = a^\dagger(f)a(f)$ annihilates $\mathcal{V}$, the second-order evolved expectation of $N_f$ after subtracting its free vacuum expectation is governed by $L_f = -i\alpha \int s(t)\xi(x)\overline{u_f(x)}\phi(x)\, d^4x = A a(h) + B a^\dagger(h) + L_\perp$, yielding on $\mathcal{V}$ the finite cutoff-free matrix
+\[
+M = \begin{pmatrix} 0 & \sqrt{2}\,\mathbb{E}(\overline{B}A) \\ \sqrt{2}\,\mathbb{E}(\overline{A}B) & 2\,\mathbb{E}(|A|^2 + |B|^2) \end{pmatrix},
+\qquad
+\lim_{T \downarrow 0} T^{-2} M = K_0 \begin{pmatrix} 0 & \sqrt{2} \\ \sqrt{2} & 4 \end{pmatrix}, \quad K_0 > 0.
+\]
+On the normalized pure state $|\psi\rangle = (|0\rangle - \tfrac{1}{4}|2_h\rangle)/\sqrt{17/16}$, the leading coefficient is $\frac{1/4 - \sqrt{2}/2}{17/16} K_0 T^2 \approx -0.430218146999\, K_0 T^2 < 0$, violating positivity of $N_f$.
+
+Finally, for a single-particle packet $f$ inside a field momentum cutoff $|q| \le L$ at fixed $T > 0$, subtracting the evolved vacuum expectation from the evolved free Hamiltonian and applying the Bogoliubov identity $\sum_q (|U_{qp}|^2 - |B_{qp}|^2) = 1$ gives
+\[
+\Delta_L = c \int \frac{d^3p\,|f(p)|^2}{E_p} \int_{|q| \le L} \frac{d^3q}{E_q} \big[(E_q - E_p)J_-(p,q) + (E_q + E_p)J_+(p,q)\big] = A_f L^2 + o(L^2).
+\]
+Numerical verification in \texttt{check.py} confirms both the short-time negativity ($-0.430218146999$) and convergence of the radial pair and energy integrands to $0.207998492089$. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{GDC26}
+A.~Gundhi, L.~Di\'osi, and M.~Carlesso, \emph{Towards relativistic generalization of collapse models}, arXiv:2507.06954 (2025/2026).
+\bibitem{Pic26}
+N.~Piccione, \emph{A Flash-Based Relativistic Collapse Model for Quantum Fields}, arXiv:2610.10980 (2026).
+\end{thebibliography}
+
+\end{document}
